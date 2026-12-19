@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chủ đề Native iOS – Ôn phỏng vấn</title>
+<style>
+:root{--bg:#f7f7f5;--card:#fff;--text:#1f2328;--muted:#6b7280;--line:#e7e5e4;--accent:#2563eb;--soft:#f3f4f6;
+--ok:#16a34a;--okbg:#dcfce7;--mid:#b45309;--midbg:#fef3c7;--bad:#dc2626;--badbg:#fee2e2;
+--l1bg:#e8f5e9;--l1:#2e7d32;--l2bg:#ede9fe;--l2:#6d28d9;--l3bg:#e0f2f1;--l3:#00695c}
+:root[data-theme="dark"]{--bg:#121315;--card:#1c1d20;--text:#ececec;--muted:#9aa0a6;--line:#2d2f33;--soft:#26282c;--okbg:#14321f;--midbg:#3a2a0d;--badbg:#3b1414;--l1bg:#16301a;--l1:#81c784;--l2bg:#2a2140;--l2:#b39ddb;--l3bg:#10302d;--l3:#80cbc4}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121315;--card:#1c1d20;--text:#ececec;--muted:#9aa0a6;--line:#2d2f33;--soft:#26282c;--okbg:#14321f;--midbg:#3a2a0d;--badbg:#3b1414;--l1bg:#16301a;--l1:#81c784;--l2bg:#2a2140;--l2:#b39ddb;--l3bg:#10302d;--l3:#80cbc4}}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.6 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--text)}
+a{color:inherit}
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .in{max-width:1080px;margin:0 auto;padding:10px 20px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.brand{font-weight:700;font-size:16px;text-decoration:none;white-space:nowrap}
+.nav{display:flex;gap:4px;flex-wrap:wrap}
+.nav a{padding:6px 8px;border-radius:8px;text-decoration:none;color:var(--muted);font-size:14px}
+.nav a.on{background:var(--card);color:var(--text);box-shadow:0 0 0 1px var(--line)}
+.badge{display:inline-block;min-width:18px;padding:0 5px;margin-left:4px;border-radius:99px;background:var(--bad);color:#fff;font-size:11px;text-align:center;line-height:18px}
+.search{margin-left:auto;display:flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 10px;min-width:150px;flex:1;max-width:230px}
+.search input{border:0;outline:0;background:transparent;color:var(--text);font:inherit;font-size:14px;width:100%}
+.toggle{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap}
+main{max-width:1080px;margin:0 auto;padding:22px 20px 80px}
+h1{font-size:24px;margin:0 0 4px}h2{font-size:19px;margin:28px 0 10px}h3{font-size:16px;margin:18px 0 6px}
+.sub{color:var(--muted);margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.tcard{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;text-decoration:none;display:flex;flex-direction:column;gap:8px;transition:box-shadow .15s,transform .15s;cursor:pointer}
+.tcard:hover{box-shadow:0 6px 20px rgba(0,0,0,.07);transform:translateY(-1px)}
+.icon{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:22px}
+.tcard .t{font-weight:700;font-size:16px}
+.tcard .d{color:var(--muted);font-size:13.5px;line-height:1.5;flex:1}
+.tcard .meta{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted);margin-top:4px}
+.tcard .arrow{margin-left:auto;font-size:18px}
+.bm{position:absolute;top:14px;right:14px;border:0;background:none;font-size:18px;cursor:pointer;color:var(--muted);padding:2px}
+.bm.on{color:#eab308}
+.pill{font-size:12px;padding:2px 9px;border-radius:99px;font-weight:600}
+.lv1{background:var(--l1bg);color:var(--l1)}.lv2{background:var(--l2bg);color:var(--l2)}.lv3{background:var(--l3bg);color:var(--l3)}
+.pbar{height:6px;background:var(--soft);border-radius:99px;overflow:hidden}.pbar i{display:block;height:100%;background:var(--ok)}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;flex:1;min-width:200px;text-decoration:none}
+.stat b{font-size:22px;display:block}.stat span{color:var(--muted);font-size:13px}
+.filters{display:flex;gap:6px;margin:0 0 14px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--text);padding:5px 12px;border-radius:99px;cursor:pointer;font:inherit;font-size:13px}
+.chip.on{background:var(--text);color:var(--bg);border-color:var(--text)}
+.list{display:flex;flex-direction:column;gap:8px}
+.litem{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-decoration:none}
+.litem .n{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;background:var(--soft);flex:none}
+.litem .n.done{background:var(--okbg);color:var(--ok)}.litem .n.prog{background:var(--midbg);color:var(--mid)}.litem .n.flag{background:var(--badbg);color:var(--bad)}
+.litem .x{flex:1}.litem small{color:var(--muted)}
+.crumb{font-size:13px;color:var(--muted);margin-bottom:6px}.crumb a{text-decoration:none}
+.lesson{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 24px}
+.lesson ul,.lesson ol{padding-left:22px}
+.lesson li{margin:4px 0}
+.hint{font-size:13px;color:var(--muted);background:var(--soft);border-radius:10px;padding:8px 12px;margin:10px 0 16px}
+code{background:var(--soft);padding:1px 5px;border-radius:5px;font:13px ui-monospace,"SF Mono",Menlo,monospace}
+pre{background:var(--soft);padding:12px 14px;border-radius:10px;overflow:auto;font:13px/1.5 ui-monospace,"SF Mono",Menlo,monospace}
+pre code{background:none;padding:0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:14px}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}th{background:var(--soft)}
+.note{background:var(--midbg);border-radius:10px;padding:10px 14px;margin:12px 0}
+.warn{background:var(--midbg);border-radius:10px;padding:8px 12px}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}.vs>div{background:var(--soft);border-radius:10px;padding:12px}
+ol.steps li{margin:8px 0}
+ul.check{list-style:none;padding-left:0;columns:2}ul.check li:before{content:"☐ ";color:var(--muted)}
+.block{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 22px;margin-top:16px}
+.quiz{border-top:1px dashed var(--line);padding:14px 0}.quiz:first-of-type{border-top:0}
+.quiz .q{font-weight:600;margin-bottom:8px}
+.opt{display:block;width:100%;text-align:left;margin:6px 0;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text);font:inherit;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.right{background:var(--okbg);border-color:var(--ok)}.opt.wrong{background:var(--badbg);border-color:var(--bad)}
+.opt:disabled{cursor:default}
+.fb{margin-top:6px;font-size:14px}.fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--text);padding:7px 13px;border-radius:10px;cursor:pointer;font:inherit;font-size:14px;text-decoration:none;display:inline-block}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.sm{padding:4px 10px;font-size:13px}
+.open{border-top:1px dashed var(--line);padding:14px 0}.open:first-of-type{border-top:0}
+.ans{display:none;margin-top:10px;background:var(--soft);border-radius:10px;padding:10px 14px}.open.show .ans{display:block}
+.rate{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.rate button{border:1px solid var(--line);border-radius:10px;padding:6px 10px;cursor:pointer;font:inherit;font-size:13px;background:var(--card);color:var(--text)}
+.rate button.sel{outline:2px solid var(--accent)}
+.r2{background:var(--okbg)!important}.r1{background:var(--midbg)!important}.r0{background:var(--badbg)!important}
+.navbtns{display:flex;justify-content:space-between;gap:10px;margin-top:18px;flex-wrap:wrap}
+.term{border-bottom:1.5px dotted var(--accent);cursor:help}
+#tip{position:absolute;z-index:50;max-width:320px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.18);padding:12px 14px;font-size:14px;display:none}
+#tip .w{font-weight:700;font-size:16px;display:flex;align-items:center;gap:8px}
+#tip .ipa{color:var(--accent);font-family:ui-monospace,Menlo,monospace;font-size:13px}
+#tip .vi{color:var(--muted);font-size:13px}
+#tip .m{margin-top:6px}
+.spk{border:1px solid var(--line);background:var(--soft);border-radius:8px;cursor:pointer;font-size:14px;padding:2px 8px;color:var(--text)}
+.empty{color:var(--muted);text-align:center;padding:30px}
+.timer{font-size:30px;font-weight:700;font-variant-numeric:tabular-nums;text-align:center}
+.tips{display:grid;gap:10px}.tip{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}.tip b{display:block}
+
+.themebtn{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:10px;padding:5px 10px;cursor:pointer;font:inherit;font-size:13px;white-space:nowrap}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.shot{border:1px dashed var(--line);border-radius:12px;padding:12px;background:var(--card)}
+.shot.has{border-style:solid}
+.shot img{width:100%;border-radius:8px;border:1px solid var(--line);cursor:zoom-in;display:block;margin:8px 0}
+.shot .tt{font-weight:600}.shot small{color:var(--muted);display:block}
+.tagai{font-size:11px;padding:1px 7px;border-radius:99px;background:var(--l2bg);color:var(--l2);margin-left:6px}
+.tagshot{font-size:11px;padding:1px 7px;border-radius:99px;background:var(--l1bg);color:var(--l1);margin-left:6px}
+.prompt{background:var(--soft);border-radius:8px;padding:8px 10px;font-size:13px;margin:6px 0}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:100;display:flex;align-items:center;justify-content:center;padding:16px}
+.modal .box{background:var(--card);border-radius:14px;max-width:1100px;width:100%;max-height:94vh;display:flex;flex-direction:column;overflow:hidden}
+.modal .bar{display:flex;gap:8px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.modal .cv{overflow:auto;flex:1;padding:12px;display:flex;justify-content:center;align-items:flex-start;background:var(--soft)}
+.modal canvas{max-width:100%;cursor:crosshair;touch-action:none;box-shadow:0 2px 10px rgba(0,0,0,.2)}
+.drop{border:2px dashed var(--line);border-radius:12px;padding:40px;text-align:center;color:var(--muted);width:100%}
+.lightbox img{max-width:96vw;max-height:94vh;border-radius:8px}
+
+.an{background:var(--l2bg);border-radius:12px;padding:12px 16px;margin-top:16px}
+.real{background:var(--l1bg);border-radius:12px;padding:12px 16px;margin-top:10px}
+.an b.h,.real b.h{display:block;margin-bottom:4px}
+.ex{border-top:1px dashed var(--line);padding:14px 0}.ex:first-of-type{border-top:0}
+.ex pre select{font:inherit;font-size:13px;background:var(--card);color:var(--accent);border:1.5px solid var(--accent);border-radius:6px;padding:1px 4px}
+.console{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:10px 14px;font:13px/1.5 ui-monospace,Menlo,monospace;white-space:pre-wrap;margin-top:8px}
+.console .lbl{color:#94a3b8;display:block;font-size:11px;margin-bottom:2px}
+.console.bad{border-left:4px solid var(--bad)}.console.ok{border-left:4px solid var(--ok)}
+@media (max-width:640px){.vs{grid-template-columns:1fr}ul.check{columns:1}.search{min-width:0;flex:1}}
+</style>
+</head>
+<body>
+<div class="top"><div class="in">
+  <a class="brand" href="#/">📘 Ôn iOS</a>
+  <nav class="nav" id="nav">
+    <a href="#/" data-r="home">Chủ đề</a>
+    <a href="#/review" data-r="review">Cần học lại<span class="badge" id="rvBadge"></span></a>
+    <a href="#/mock" data-r="mock">Phỏng vấn thử</a>
+    <a href="#/dict" data-r="dict">Từ điển</a>
+    <a href="#/tips" data-r="tips">Mẹo trả lời</a>
+    <a href="#/assets" data-r="assets">Ảnh minh hoạ</a>
+  </nav>
+  <button class="themebtn" id="themeBtn"></button>
+  <label class="toggle"><input type="checkbox" id="autoSpeak"> 🔊 Tự đọc khi trỏ</label>
+  <div class="search">🔍<input id="q" placeholder="Tìm Swift, Xcode, UIKit…"></div>
+</div></div>
+<main id="app"></main>
+<div id="tip"></div>
+<div id="modal"></div>
+
+<script src="data.js"></script>
+<script src="glossary.js"></script>
+<script src="lessons.js"></script>
+<script src="shots.js"></script>
+<script src="extras.js"></script>
+<script>
+// ───── Dữ liệu & lưu tiến độ ─────
+const TOPICS = window.TOPICS, QS = window.QUESTIONS;
+const LV = {1:"Cơ bản",2:"Trung cấp",3:"Nâng cao"};
+const LESSONS = []; TOPICS.forEach(t => t.lessons.forEach((l,i) => LESSONS.push(Object.assign(l,{topic:t,idx:i}))));
+const L = id => LESSONS.find(l => l.id == id);
+const KEY = "iosprep_v2";
+let S = {quiz:{}, open:{}, bm:{}, flag:{}, last:null, autoSpeak:false};
+try { Object.assign(S, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch(e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {} updateBadge(); };
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function lessonStatus(l){
+  if (S.flag[l.id]) return "flag";
+  const qk = l.quiz.map((_,i) => S.quiz[l.id+":"+i]).concat((window.EXTRAS[l.id] && window.EXTRAS[l.id].ex || []).map((_,i) => S.quiz["ex:"+l.id+":"+i]));
+  const ok = qk.every(x => x && x.ok) && l.practice.every(i => S.open[i] === 2);
+  if (ok && (qk.length || l.practice.length) && qk.concat(l.practice.map(i=>S.open[i])).every(x=>x!==undefined)) return "done";
+  if (qk.some(x => x) || l.practice.some(i => S.open[i] !== undefined)) return "prog";
+  return "new";
+}
+function reviewItems(){
+  const items = [];
+  LESSONS.forEach(l => {
+    if (S.flag[l.id]) items.push({kind:"lesson", l});
+    l.quiz.forEach((q,i) => { const r = S.quiz[l.id+":"+i]; if (r && !r.ok) items.push({kind:"quiz", l, i}); });
+    ((window.EXTRAS[l.id] || {}).ex || []).forEach((x,i) => { const r = S.quiz["ex:"+l.id+":"+i]; if (r && !r.ok) items.push({kind:"ex", l, i}); });
+  });
+  Object.keys(S.open).forEach(k => { if (S.open[k] < 2) items.push({kind:"open", idx:+k, l: LESSONS.find(l => l.practice.includes(+k))}); });
+  return items;
+}
+function updateBadge(){ const n = reviewItems().length; $("#rvBadge").textContent = n || ""; $("#rvBadge").style.display = n ? "" : "none"; }
+
+// ───── Từ điển: tự gạch chân thuật ngữ ─────
+const GL = window.GLOSSARY; const GMAP = {};
+GL.forEach(g => g.t.split("|").forEach(v => { GMAP[v.toLowerCase()] = GMAP[v.toLowerCase()] || g; }));
+const variants = Object.keys(GMAP).sort((a,b) => b.length - a.length).map(v => v.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+const GRE = new RegExp(`(?<![\\p{L}\\p{N}_@.])(${variants.join("|")})(?![\\p{L}\\p{N}_])`, "giu");
+const BLOCKS = new Set(["P","LI","TD","TH","H1","H2","H3","DIV","DD","BUTTON"]);
+function glossify(root){
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {acceptNode(n){
+    for (let p = n.parentElement; p && p !== root.parentElement; p = p.parentElement){
+      if (["PRE","SCRIPT","STYLE","TEXTAREA","INPUT","SELECT"].includes(p.tagName) || p.classList.contains("term") || p.classList.contains("noterm")) return NodeFilter.FILTER_REJECT;
+    }
+    return NodeFilter.FILTER_ACCEPT; }});
+  const nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
+  const used = new WeakMap();
+  nodes.forEach(node => {
+    let block = node.parentElement; while (block && !BLOCKS.has(block.tagName) && block !== root) block = block.parentElement;
+    if (!used.has(block)) used.set(block, new Set());
+    const seen = used.get(block), text = node.nodeValue; let m, last = 0, frag = null; GRE.lastIndex = 0;
+    while ((m = GRE.exec(text))){
+      const g = GMAP[m[0].toLowerCase()];
+      if (!g || seen.has(g)) continue;
+      if (g.cs && !g.t.split("|").includes(m[0])) continue;
+      seen.add(g); frag = frag || document.createDocumentFragment();
+      frag.append(text.slice(last, m.index));
+      const sp = document.createElement("span"); sp.className = "term"; sp.dataset.g = GL.indexOf(g); sp.textContent = m[0];
+      frag.append(sp); last = m.index + m[0].length;
+    }
+    if (frag){ frag.append(text.slice(last)); node.replaceWith(frag); }
+  });
+}
+
+// ───── Đọc phát âm ─────
+let voice = null;
+function pickVoice(){
+  const vs = speechSynthesis.getVoices().filter(v => /^en[-_]US/i.test(v.lang));
+  voice = vs.find(v => /Samantha|Ava|Google US English|Allison|Aria|Jenny/i.test(v.name)) || vs[0] || null;
+}
+if ("speechSynthesis" in window){ pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+function speak(text, rate=0.85){
+  if (!("speechSynthesis" in window)) { alert("Trình duyệt này không hỗ trợ đọc. Hãy dùng Chrome hoặc Safari."); return; }
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text); u.lang = "en-US"; u.rate = rate; if (voice) u.voice = voice;
+  speechSynthesis.speak(u);
+}
+const sayOf = g => g.say || g.t.split("|")[0].replace(/^@/, "");
+
+// tooltip
+const tip = $("#tip"); let hideT = null, curTerm = null;
+function showTip(el){
+  clearTimeout(hideT);
+  const g = GL[+el.dataset.g]; if (!g) return;
+  tip.innerHTML = `<div class="w">${esc(g.t.split("|")[0])} <button class="spk" data-say="${esc(sayOf(g))}">🔊</button><button class="spk" data-say="${esc(sayOf(g))}" data-rate="0.55" title="Đọc chậm">🐢</button></div>
+    <div class="ipa">${esc(g.ipa)}</div><div class="vi">Đọc gần đúng: ${esc(g.vi)}</div><div class="m">${esc(g.m)}</div>`;
+  tip.style.display = "block";
+  const r = el.getBoundingClientRect(); const tw = tip.offsetWidth;
+  let left = r.left + window.scrollX; left = Math.min(left, window.scrollX + document.documentElement.clientWidth - tw - 10);
+  tip.style.left = Math.max(8, left) + "px"; tip.style.top = (r.bottom + window.scrollY + 6) + "px";
+  if (S.autoSpeak && curTerm !== el) speak(sayOf(g));
+  curTerm = el;
+}
+function hideTip(){ hideT = setTimeout(() => { tip.style.display = "none"; curTerm = null; }, 250); }
+document.addEventListener("mouseover", e => { const t = e.target.closest(".term"); if (t) showTip(t); else if (e.target.closest("#tip")) clearTimeout(hideT); });
+document.addEventListener("mouseout", e => { if (e.target.closest(".term") || e.target.closest("#tip")) hideTip(); });
+document.addEventListener("click", e => {
+  const s = e.target.closest("[data-say]"); if (s){ speak(s.dataset.say, +(s.dataset.rate || 0.85)); return; }
+  const t = e.target.closest(".term"); if (t){ showTip(t); return; }
+  if (!e.target.closest("#tip")) tip.style.display = "none";
+});
+
+// ───── Giao diện ─────
+const levelPill = lv => `<span class="pill lv${lv}">${LV[lv]}</span>`;
+function topicCard(t){
+  const done = t.lessons.filter(l => lessonStatus(l) == "done").length;
+  return `<div class="tcard" data-go="#/topic/${t.id}">
+    <button class="bm ${S.bm[t.id] ? "on" : ""}" data-bm="${t.id}" title="Lưu">${S.bm[t.id] ? "★" : "☆"}</button>
+    <div class="icon" style="background:${t.color}1f">${t.icon}</div>
+    <div class="t">${t.title}</div><div class="d">${t.desc}</div>
+    <div class="pbar"><i style="width:${done / t.lessons.length * 100}%"></i></div>
+    <div class="meta">📖 ${t.lessons.length} bài học · ${done}/${t.lessons.length} xong ${levelPill(t.level)}<span class="arrow">→</span></div>
+  </div>`;
+}
+let homeFilter = "all";
+function viewHome(){
+  const total = LESSONS.length, done = LESSONS.filter(l => lessonStatus(l) == "done").length, rv = reviewItems().length;
+  const last = S.last && L(S.last);
+  const ts = TOPICS.filter(t => homeFilter == "all" ? true : homeFilter == "bm" ? S.bm[t.id] : t.level == homeFilter);
+  return `<h1>Chủ đề Native iOS</h1><p class="sub">Học theo bài từ cơ bản đến nâng cao. Câu làm sai hoặc chưa giải thích được sẽ vào mục “Cần học lại”.</p>
+  <div class="row">
+    <a class="stat" href="#/"><b>${done}/${total}</b><span>bài học đã hoàn thành</span></a>
+    <a class="stat" href="#/review"><b style="color:var(--bad)">${rv}</b><span>mục cần học lại</span></a>
+    ${last ? `<a class="stat" href="#/lesson/${last.id}"><span>Tiếp tục học</span><b style="font-size:16px">${last.topic.icon} ${last.title}</b></a>` : `<a class="stat" href="#/lesson/${LESSONS[0].id}"><span>Bắt đầu</span><b style="font-size:16px">${LESSONS[0].title}</b></a>`}
+  </div>
+  <div class="filters">${[["all","Tất cả"],["1","Cơ bản"],["2","Trung cấp"],["3","Nâng cao"],["bm","★ Đã lưu"]].map(([k,v]) => `<button class="chip ${homeFilter==k?"on":""}" data-hf="${k}">${v}</button>`).join("")}</div>
+  <div class="grid">${ts.map(topicCard).join("") || `<p class="empty">Chưa có chủ đề nào.</p>`}</div>`;
+}
+function viewTopic(id){
+  const t = TOPICS.find(x => x.id == id); if (!t) return viewHome();
+  return `<div class="crumb"><a href="#/">Chủ đề</a> › ${t.title}</div>
+  <div style="display:flex;gap:14px;align-items:center"><div class="icon" style="background:${t.color}1f">${t.icon}</div><div><h1>${t.title}</h1><div>${levelPill(t.level)}</div></div></div>
+  <p class="sub" style="margin-top:10px">${t.desc}</p>
+  <div class="list">${t.lessons.map((l,i) => { const st = lessonStatus(l);
+    return `<a class="litem" href="#/lesson/${l.id}"><span class="n ${st}">${st=="done"?"✓":st=="flag"?"!":i+1}</span><span class="x"><b>${l.title}</b><br><small>${l.quiz.length} câu trắc nghiệm · ${l.practice.length} câu tự giải thích · ${{done:"Đã xong",prog:"Đang học",flag:"Cần học lại",new:"Chưa học"}[st]}</small></span>→</a>`; }).join("")}</div>`;
+}
+function quizHTML(l, i){
+  const q = l.quiz[i], r = S.quiz[l.id+":"+i], ans = r && r.pick !== undefined;
+  return `<div class="quiz" data-l="${l.id}" data-i="${i}"><div class="q">${i+1}. ${esc(q.q)}</div>
+    ${q.o.map((o,k) => `<button class="opt ${ans ? (k==q.a ? "right" : k==r.pick ? "wrong" : "") : ""}" data-k="${k}" ${ans?"disabled":""}>${esc(o)}</button>`).join("")}
+    ${ans ? `<div class="fb ${r.ok?"ok":"bad"}">${r.ok ? "✓ Đúng." : "✗ Sai – đã thêm vào “Cần học lại”. Đáp án: " + esc(q.o[q.a]) + "."} ${esc(q.e||"")}</div>
+      ${r.ok ? "" : `<button class="btn sm" data-retry="${l.id}:${i}">Làm lại câu này</button> <button class="btn sm" data-top>↑ Đọc lại bài</button>`}` : ""}
+  </div>`;
+}
+function openHTML(idx, show){
+  const q = QS[idx], r = S.open[idx];
+  return `<div class="open ${show || r!==undefined ? "show" : ""}" data-o="${idx}"><div class="q"><b>${esc(q.q)}</b></div>
+    <p class="muted" style="font-size:13px;color:var(--muted);margin:4px 0">Tự nói to câu trả lời như đang phỏng vấn, rồi mới xem đáp án mẫu.</p>
+    <button class="btn sm" data-showans>Xem đáp án mẫu</button>
+    <div class="ans">${q.a}
+      <div class="rate">${[[2,"😃 Giải thích được"],[1,"😐 Còn lúng túng"],[0,"😕 Không hiểu"]].map(([v,t]) => `<button class="r${v} ${r===v?"sel":""}" data-rate="${v}">${t}</button>`).join("")}</div>
+    </div></div>`;
+}
+function viewLesson(id){
+  const l = L(id); if (!l) return viewHome();
+  S.last = id; save();
+  const t = l.topic, prev = t.lessons[l.idx-1], next = t.lessons[l.idx+1];
+  return `<div class="crumb"><a href="#/">Chủ đề</a> › <a href="#/topic/${t.id}">${t.title}</a> › Bài ${l.idx+1}/${t.lessons.length}</div>
+  <h1>${l.title}</h1><div>${levelPill(t.level)}</div>
+  <div class="hint">💡 Trỏ chuột (hoặc chạm) vào <span class="term noterm" style="cursor:default">từ gạch chân</span> để xem nghĩa, phiên âm và bấm 🔊 nghe cách đọc.</div>
+  <div class="lesson" id="lbody">${l.body}</div>
+  ${extrasHTML(l)}
+  ${l.quiz.length ? `<div class="block"><h2 style="margin-top:0">Kiểm tra nhanh</h2>${l.quiz.map((_,i) => quizHTML(l,i)).join("")}</div>` : ""}
+  ${l.practice.length ? `<div class="block"><h2 style="margin-top:0">Tự giải thích (luyện trả lời phỏng vấn)</h2>${l.practice.map(i => openHTML(i)).join("")}</div>` : ""}
+  ${(window.SHOTS[l.id]||[]).length ? `<div class="block"><h2 style="margin-top:0">Hình minh hoạ</h2><div class="shots">${window.SHOTS[l.id].map(sh => shotHTML(Object.assign(sh,{lid:l.id}))).join("")}</div></div>` : ""}
+  <div class="block" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+    <span style="flex:1">Đọc xong mà vẫn chưa hiểu bài này?</span>
+    <button class="btn" data-flag="${l.id}">${S.flag[l.id] ? "✓ Đã đánh dấu cần học lại (bấm để bỏ)" : "🔁 Đánh dấu cần học lại cả bài"}</button>
+  </div>
+  <div class="navbtns">${prev ? `<a class="btn" href="#/lesson/${prev.id}">← ${prev.title}</a>` : `<span></span>`}
+    ${next ? `<a class="btn primary" href="#/lesson/${next.id}">Bài tiếp: ${next.title} →</a>` : `<a class="btn primary" href="#/">Về danh sách chủ đề</a>`}</div>`;
+}
+function viewReview(){
+  const it = reviewItems();
+  if (!it.length) return `<h1>Cần học lại</h1><p class="empty">🎉 Chưa có mục nào. Làm bài kiểm tra trong các bài học – câu sai hoặc chưa giải thích được sẽ hiện ở đây.</p>`;
+  const lessons = it.filter(x => x.kind=="lesson"), qz = it.filter(x => x.kind=="quiz"), exs = it.filter(x => x.kind=="ex"), op = it.filter(x => x.kind=="open");
+  return `<h1>Cần học lại</h1><p class="sub">Trả lời đúng hoặc tự chấm “Giải thích được” thì mục sẽ tự biến mất.</p>
+  ${lessons.length ? `<h2>Bài đánh dấu chưa hiểu (${lessons.length})</h2><div class="list">${lessons.map(x => `<a class="litem" href="#/lesson/${x.l.id}"><span class="n flag">!</span><span class="x"><b>${x.l.title}</b><br><small>${x.l.topic.title}</small></span>Học lại →</a>`).join("")}</div>` : ""}
+  ${qz.length ? `<h2>Câu trắc nghiệm làm sai (${qz.length})</h2><div class="block">${qz.map(x => `<div><div class="crumb">${x.l.topic.title} › <a href="#/lesson/${x.l.id}">${x.l.title}</a></div>${quizHTML(x.l, x.i)}</div>`).join("")}</div>` : ""}
+  ${exs.length ? `<h2>Bài thử code làm sai (${exs.length})</h2><div class="block">${exs.map(x => `<div><div class="crumb">${x.l.topic.title} › <a href="#/lesson/${x.l.id}">${x.l.title}</a></div>${exHTML(x.l, x.i)}</div>`).join("")}</div>` : ""}
+  ${op.length ? `<h2>Chưa giải thích được / không hiểu (${op.length})</h2><div class="block">${op.map(x => `<div>${x.l ? `<div class="crumb"><a href="#/lesson/${x.l.id}">Mở bài: ${x.l.title}</a></div>` : ""}${openHTML(x.idx, true)}</div>`).join("")}</div>` : ""}`;
+}
+function viewDict(){
+  const rows = GL.slice().sort((a,b) => a.t.localeCompare(b.t)).map(g => `<tr data-dict="${esc((g.t+" "+g.m+" "+g.vi).toLowerCase())}"><td class="noterm"><b>${esc(g.t.split("|")[0])}</b></td><td class="noterm" style="color:var(--accent);font-family:ui-monospace,monospace;font-size:13px">${esc(g.ipa)}<br><span style="color:var(--muted);font-family:inherit">${esc(g.vi)}</span></td><td class="noterm">${esc(g.m)}</td><td><button class="spk" data-say="${esc(sayOf(g))}">🔊</button> <button class="spk" data-say="${esc(sayOf(g))}" data-rate="0.55">🐢</button></td></tr>`).join("");
+  return `<h1>Từ điển thuật ngữ</h1><p class="sub">${GL.length} từ. 🔊 đọc thường, 🐢 đọc chậm. Giọng đọc lấy từ máy (trên Mac nên dùng Safari hoặc Chrome).</p>
+  <div class="search" style="margin:0 0 12px;max-width:360px">🔍<input id="dq" placeholder="Lọc từ…"></div>
+  <table id="dtable"><tr><th>Từ</th><th>Phiên âm / đọc gần đúng</th><th>Nghĩa</th><th>Nghe</th></tr>${rows}</table>`;
+}
+function viewTips(){
+  return `<h1>Khi không biết hoặc chưa chắc câu trả lời</h1><p class="sub">Cách xử lý trung thực mà người phỏng vấn đánh giá cao.</p>
+  <div class="tips">${window.UNSURE_TIPS.map(t => `<div class="tip"><b>${t.t}</b>${t.d}</div>`).join("")}</div>
+  <h2>Chuẩn bị phỏng vấn online</h2><div class="tips">${window.ONLINE_TIPS.map(t => `<div class="tip">${t}</div>`).join("")}</div>`;
+}
+function viewSearch(text){
+  const t = text.toLowerCase();
+  const ls = LESSONS.filter(l => (l.title + " " + l.body + " " + l.topic.title).toLowerCase().includes(t));
+  const gs = GL.filter(g => (g.t + " " + g.m).toLowerCase().includes(t)).slice(0, 12);
+  return `<h1>Kết quả cho “${esc(text)}”</h1>
+  <h2>Bài học (${ls.length})</h2><div class="list">${ls.map(l => `<a class="litem" href="#/lesson/${l.id}"><span class="n">${l.topic.icon}</span><span class="x"><b>${l.title}</b><br><small>${l.topic.title}</small></span>→</a>`).join("") || `<p class="empty">Không có.</p>`}</div>
+  ${gs.length ? `<h2>Thuật ngữ</h2><table>${gs.map(g => `<tr><td class="noterm"><b>${esc(g.t.split("|")[0])}</b> <span style="color:var(--accent);font-size:13px">${esc(g.ipa)}</span></td><td class="noterm">${esc(g.m)}</td><td><button class="spk" data-say="${esc(sayOf(g))}">🔊</button></td></tr>`).join("")}</table>` : ""}`;
+}
+
+// phỏng vấn thử
+let mock = null, tick = null;
+const fmt = s => `${Math.floor(s/60)}:${String(Math.max(s,0)%60).padStart(2,"0")}`;
+function viewMock(){
+  return `<h1>Phỏng vấn thử</h1><div class="block" id="mock">
+   <p>Mỗi câu có đồng hồ đếm ngược. <b>Nói to câu trả lời</b> như đang phỏng vấn thật (nên ghi âm), sau đó xem đáp án mẫu và tự chấm. Câu chấm chưa tốt sẽ vào “Cần học lại”.</p>
+   <p>Mức: <select id="mlv"><option value="0">Tất cả</option><option value="1">Cơ bản</option><option value="2">Trung cấp</option><option value="3">Nâng cao</option></select>
+   &nbsp;Số câu: <select id="mn"><option>5</option><option selected>10</option><option>15</option></select>
+   &nbsp;Thời gian: <select id="mt"><option value="60">1 phút</option><option value="120" selected>2 phút</option><option value="180">3 phút</option></select></p>
+   <button class="btn primary" id="mstart">Bắt đầu</button></div>`;
+}
+function mockStep(){
+  clearInterval(tick);
+  const box = $("#mock"); if (!box) return;
+  if (mock.i >= mock.list.length){
+    const c = [0,1,2].map(v => mock.res.filter(r => r == v).length);
+    box.innerHTML = `<h2 style="margin-top:0">Kết quả</h2><table><tr><th>😃 Giải thích được</th><th>😐 Lúng túng</th><th>😕 Không hiểu</th></tr><tr><td>${c[2]}</td><td>${c[1]}</td><td>${c[0]}</td></tr></table>
+      <p><a class="btn" href="#/review">Xem mục cần học lại</a> <button class="btn" data-mock-again>Làm lượt mới</button></p>`; return;
+  }
+  const idx = mock.list[mock.i], q = QS[idx]; let left = mock.time;
+  box.innerHTML = `<div class="crumb">Câu ${mock.i+1}/${mock.list.length} · ${LV[q.lv] || ""} · ${esc(q.cat)}</div><div class="timer" id="tm">${fmt(left)}</div>
+    <h2 style="margin-top:6px">${esc(q.q)}</h2>
+    <button class="btn primary" data-showmock>Trả lời xong – xem đáp án mẫu</button>
+    <div class="ans" id="mans" style="display:none">${q.a}<div class="rate">${[[2,"😃 Giải thích được"],[1,"😐 Còn lúng túng"],[0,"😕 Không hiểu"]].map(([v,t]) => `<button class="r${v}" data-mrate="${v}">${t}</button>`).join("")}</div></div>`;
+  glossify(box);
+  tick = setInterval(() => { left--; const tm = $("#tm"); if (!tm) return clearInterval(tick); tm.textContent = left > 0 ? fmt(left) : "Hết giờ"; if (left <= 0){ clearInterval(tick); $("#mans").style.display = "block"; } }, 1000);
+}
+
+// ───── Giao diện sáng / tối ─────
+const THEMES = [["auto","🌓 Theo máy"],["light","☀️ Sáng"],["dark","🌙 Tối"]];
+function applyTheme(){
+  const t = S.theme || "auto";
+  if (t == "auto") document.documentElement.removeAttribute("data-theme"); else document.documentElement.dataset.theme = t;
+  $("#themeBtn").textContent = THEMES.find(x => x[0] == t)[1];
+}
+$("#themeBtn").onclick = () => { const i = THEMES.findIndex(x => x[0] == (S.theme || "auto")); S.theme = THEMES[(i + 1) % 3][0]; save(); applyTheme(); };
+
+// ───── Lưu ảnh (IndexedDB) ─────
+const DB = new Promise((res, rej) => { try { const r = indexedDB.open("iosprep", 1); r.onupgradeneeded = () => r.result.createObjectStore("img"); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); } catch(e) { rej(e); } });
+async function idb(mode, fn){ const db = await DB; return new Promise((res, rej) => { const tx = db.transaction("img", mode), rq = fn(tx.objectStore("img")); tx.oncomplete = () => res(rq && rq.result); tx.onerror = () => rej(tx.error); }); }
+const imgGet = id => idb("readonly", st => st.get(id)).catch(() => null);
+const imgPut = (id, d) => idb("readwrite", st => st.put(d, id));
+const imgDel = id => idb("readwrite", st => st.delete(id));
+async function imgAll(){ const keys = await idb("readonly", st => st.getAllKeys()).catch(() => []), out = {}; for (const k of keys) out[k] = await imgGet(k); return out; }
+const ALLSHOTS = []; Object.entries(window.SHOTS).forEach(([lid, arr]) => arr.forEach(sh => ALLSHOTS.push(Object.assign(sh, {lid}))));
+
+function shotHTML(sh){
+  return `<div class="shot" data-shot="${sh.id}">
+    <div class="tt">${esc(sh.title)}${sh.type == "ai" ? `<span class="tagai">Tạo bằng ChatGPT</span>` : `<span class="tagshot">Tự chụp</span>`}</div>
+    ${sh.type == "ai" ? `<div class="prompt noterm">${esc(sh.prompt)}</div><button class="btn sm" data-copy="${sh.id}">📋 Sao chép câu lệnh</button>`
+      : `<small>📍 Chụp ở: ${esc(sh.where)}</small><small>🔒 Cần làm mờ: ${esc(sh.blur)}</small>`}
+    <div class="imgwrap"></div>
+    <div class="acts" style="margin-top:6px"><button class="btn sm" data-addimg="${sh.id}">＋ Thêm ảnh</button></div>
+  </div>`;
+}
+async function fillShots(){
+  for (const el of document.querySelectorAll(".shot[data-shot]")){
+    const id = el.dataset.shot, d = await imgGet(id);
+    el.classList.toggle("has", !!d);
+    el.querySelector(".imgwrap").innerHTML = d ? `<img src="${d}" data-zoom alt="">` : "";
+    el.querySelector(".acts").innerHTML = d ? `<button class="btn sm" data-addimg="${id}">✏️ Làm mờ thêm / thay ảnh</button> <button class="btn sm" data-delimg="${id}">🗑 Xoá</button>` : `<button class="btn sm" data-addimg="${id}">＋ Thêm ảnh</button>`;
+  }
+  const cnt = document.getElementById("shotCount"); if (cnt){ const all = await imgAll(); cnt.textContent = ALLSHOTS.filter(s => all[s.id]).length; }
+}
+function viewAssets(){
+  const by = {}; ALLSHOTS.forEach(s => (by[s.lid] = by[s.lid] || []).push(s));
+  return `<h1>Ảnh minh hoạ</h1><p class="sub">Đã có <b id="shotCount">0</b>/${ALLSHOTS.length} ảnh. Ảnh được lưu trong trình duyệt này, hiện ở cuối từng bài học.</p>
+  <div class="block" style="margin-top:0">
+    <h3 style="margin-top:0">Cách chụp nhanh trên Mac</h3>
+    <ul><li><b>⌘⌃⇧4</b>: kéo chọn vùng, ảnh vào clipboard → bấm “Thêm ảnh” rồi <b>⌘V</b> để dán.</li>
+    <li><b>⌘⇧4</b> rồi nhấn <b>Space</b>: chụp nguyên một cửa sổ (Xcode, Safari).</li>
+    <li>iPhone: nút sườn + tăng âm lượng, AirDrop sang Mac.</li></ul>
+    <h3>Làm mờ thông tin nhạy cảm</h3>
+    <p>Trong cửa sổ thêm ảnh, kéo chuột quanh vùng cần che: <b>Làm mờ</b> (vỡ điểm ảnh) hoặc <b>Che kín</b> (tô đặc – an toàn nhất cho email, Team ID, mã, số tiền). Luôn che: Team ID, email/Apple ID, tên thật, số điện thoại, API key, nội dung GoogleService-Info.plist, doanh thu, tên app chưa phát hành, email tester, tài khoản demo.</p>
+    <h3>Tạo sơ đồ bằng ChatGPT</h3>
+    <p>Ô có nhãn <span class="tagai">Tạo bằng ChatGPT</span> kèm sẵn câu lệnh: bấm “Sao chép câu lệnh”, dán vào ChatGPT, tải ảnh về rồi “Thêm ảnh”. Ảnh AI hay viết sai chữ hoặc vẽ sai mũi tên – kiểm tra lại trước khi lưu. Ảnh giao diện Xcode/App Store Connect thì nên chụp thật, đừng dùng ảnh AI vì AI vẽ giao diện không chính xác.</p>
+    <p><button class="btn" data-export>⬇️ Sao lưu tiến độ + ảnh</button> <label class="btn">⬆️ Khôi phục từ file sao lưu<input type="file" accept=".json" id="importFile" hidden></label></p>
+  </div>
+  ${Object.entries(by).map(([lid, arr]) => { const l = L(lid); return `<h2>${l.topic.icon} ${l.topic.title} › <a href="#/lesson/${lid}">${l.title}</a></h2><div class="shots">${arr.map(shotHTML).join("")}</div>`; }).join("")}`;
+}
+
+// ───── Cửa sổ thêm ảnh + làm mờ ─────
+let ED = null;
+function openEditor(id){
+  const sh = ALLSHOTS.find(s => s.id == id);
+  $("#modal").innerHTML = `<div class="modal"><div class="box">
+    <div class="bar"><b style="margin-right:auto">${esc(sh.title)}</b>
+      <label class="btn sm">📂 Chọn ảnh<input type="file" accept="image/*" id="edFile" hidden></label>
+      <select id="edMode" class="btn sm"><option value="blur">Làm mờ</option><option value="fill">Che kín</option></select>
+      <button class="btn sm" id="edUndo">↶ Hoàn tác</button>
+      <button class="btn sm" id="edCancel">Huỷ</button>
+      <button class="btn sm primary" id="edSave">💾 Lưu ảnh</button></div>
+    ${sh.blur ? `<div class="hint" style="margin:8px 14px">🔒 Cần che: ${esc(sh.blur)}. Kéo chuột quanh vùng cần che.</div>` : ""}
+    <div class="cv" id="edCv"><div class="drop" id="edDrop">Dán ảnh (⌘V), kéo thả file vào đây, hoặc bấm “Chọn ảnh”.</div></div>
+  </div></div>`;
+  ED = {id, canvas:null, ctx:null, undo:[]};
+  imgGet(id).then(d => { if (d) loadToEditor(d); });
+  $("#edFile").onchange = e => { const f = e.target.files[0]; if (f) loadToEditor(URL.createObjectURL(f)); };
+  const dz = $("#edCv"); dz.ondragover = e => e.preventDefault(); dz.ondrop = e => { e.preventDefault(); const f = e.dataTransfer.files[0]; if (f && f.type.startsWith("image/")) loadToEditor(URL.createObjectURL(f)); };
+  $("#edCancel").onclick = closeModal;
+  $("#edUndo").onclick = () => { if (ED.undo.length) ED.ctx.putImageData(ED.undo.pop(), 0, 0); };
+  $("#edSave").onclick = async () => {
+    if (!ED.canvas) return alert("Chưa có ảnh.");
+    try { await imgPut(ED.id, ED.canvas.toDataURL("image/jpeg", 0.88)); closeModal(); fillShots(); }
+    catch(e) { alert("Không lưu được ảnh trong trình duyệt này (" + e + "). Thử mở bằng Chrome."); }
+  };
+}
+function closeModal(){ $("#modal").innerHTML = ""; ED = null; }
+function loadToEditor(src){
+  const im = new Image();
+  im.onload = () => {
+    const k = Math.min(1, 1800 / Math.max(im.width, im.height));
+    const c = document.createElement("canvas"); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
+    const ctx = c.getContext("2d", {willReadFrequently:true}); ctx.drawImage(im, 0, 0, c.width, c.height);
+    $("#edCv").innerHTML = ""; $("#edCv").append(c); ED.canvas = c; ED.ctx = ctx; ED.undo = [];
+    let start = null, base = null;
+    const pos = e => { const r = c.getBoundingClientRect(); return [(e.clientX - r.left) * c.width / r.width, (e.clientY - r.top) * c.height / r.height]; };
+    c.onpointerdown = e => { c.setPointerCapture(e.pointerId); start = pos(e); base = ctx.getImageData(0, 0, c.width, c.height); };
+    c.onpointermove = e => { if (!start) return; const p = pos(e); ctx.putImageData(base, 0, 0); ctx.setLineDash([8,6]); ctx.lineWidth = Math.max(2, c.width / 400); ctx.strokeStyle = "#e11d48"; ctx.strokeRect(start[0], start[1], p[0] - start[0], p[1] - start[1]); };
+    c.onpointerup = e => {
+      if (!start) return; const p = pos(e); ctx.putImageData(base, 0, 0);
+      const x = Math.max(0, Math.floor(Math.min(start[0], p[0]))), y = Math.max(0, Math.floor(Math.min(start[1], p[1])));
+      const w = Math.min(c.width - x, Math.ceil(Math.abs(p[0] - start[0]))), h = Math.min(c.height - y, Math.ceil(Math.abs(p[1] - start[1])));
+      start = null; if (w < 4 || h < 4) return;
+      ED.undo.push(base);
+      if ($("#edMode").value == "fill"){ ctx.fillStyle = "#3a3a3a"; ctx.fillRect(x, y, w, h); }
+      else pixelate(ctx, x, y, w, h);
+    };
+  };
+  im.src = src;
+}
+function pixelate(ctx, x, y, w, h){
+  const b = Math.max(14, Math.round(Math.min(w, h) / 2.5)), d = ctx.getImageData(x, y, w, h), px = d.data;
+  for (let by = 0; by < h; by += b) for (let bx = 0; bx < w; bx += b){
+    let r = 0, g = 0, bl = 0, n = 0;
+    for (let yy = by; yy < Math.min(by + b, h); yy++) for (let xx = bx; xx < Math.min(bx + b, w); xx++){ const i = (yy * w + xx) * 4; r += px[i]; g += px[i+1]; bl += px[i+2]; n++; }
+    ctx.fillStyle = `rgb(${r/n|0},${g/n|0},${bl/n|0})`; ctx.fillRect(x + bx, y + by, Math.min(b, w - bx), Math.min(b, h - by));
+  }
+}
+document.addEventListener("paste", e => {
+  if (!ED) return;
+  const item = [...e.clipboardData.items].find(i => i.type.startsWith("image/"));
+  if (item){ e.preventDefault(); loadToEditor(URL.createObjectURL(item.getAsFile())); }
+});
+document.addEventListener("keydown", e => { if (e.key == "Escape" && $("#modal").innerHTML) closeModal(); });
+$("#modal").addEventListener("click", e => { if (e.target.closest(".lightbox")) closeModal(); });
+
+async function exportAll(){
+  const blob = new Blob([JSON.stringify({progress: S, images: await imgAll()})], {type:"application/json"});
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "on-ios-sao-luu.json"; a.click();
+}
+async function importAll(file){
+  try {
+    const j = JSON.parse(await file.text());
+    if (j.progress) { Object.assign(S, j.progress); save(); applyTheme(); }
+    for (const [k, v] of Object.entries(j.images || {})) await imgPut(k, v);
+    alert("Đã khôi phục."); render();
+  } catch(e) { alert("File không hợp lệ: " + e); }
+}
+async function copyText(t){
+  try { await navigator.clipboard.writeText(t); }
+  catch(e) { const ta = document.createElement("textarea"); ta.value = t; document.body.append(ta); ta.select(); document.execCommand("copy"); ta.remove(); }
+}
+
+
+// ───── Bài thử code ─────
+const EX = window.EXTRAS || {};
+const exList = id => (EX[id] && EX[id].ex) || [];
+function exHTML(l, i){
+  const x = exList(l.id)[i], key = "ex:" + l.id + ":" + i, r = S.quiz[key], done = r && r.pick !== undefined;
+  let code = esc(x.code);
+  if (x.kind == "fill"){
+    const sel = `<select data-blank ${done ? "disabled" : ""}><option value="">____</option>${x.o.map((o,k) => `<option value="${k}" ${done && r.pick == k ? "selected" : ""}>${esc(o)}</option>`).join("")}</select>`;
+    code = code.replace("[[0]]", sel);
+  }
+  return `<div class="ex" data-exl="${l.id}" data-exi="${i}">
+    <div class="q"><b>${x.kind == "fill" ? "✍️ Điền vào chỗ trống" : "🔮 Đoán kết quả"}: ${esc(x.title)}</b></div>
+    <pre class="noterm">${code}</pre>
+    ${x.kind == "predict" ? `<div class="q" style="font-weight:500">${esc(x.q || "Chạy đoạn code, kết quả là gì?")}</div>
+      ${x.o.map((o,k) => `<button class="opt exopt ${done ? (k == x.a ? "right" : k == r.pick ? "wrong" : "") : ""}" data-k="${k}" ${done ? "disabled" : ""}><code>${esc(o)}</code></button>`).join("")}`
+      : (done ? "" : `<button class="btn primary sm" data-run>▶ Chạy thử</button>`)}
+    ${done ? `<div class="console ${r.ok ? "ok" : "bad"}"><span class="lbl">${r.ok ? "▶ KẾT QUẢ" : "✗ CHƯA ĐÚNG – đáp án: " + esc(x.o[x.a])}</span>${esc(x.out || "")}</div>
+      <div class="fb ${r.ok ? "ok" : "bad"}">${r.ok ? "✓ Chính xác." : "Đã thêm vào “Cần học lại”."} ${esc(x.e || "")}</div>
+      ${r.ok ? "" : `<button class="btn sm" data-exretry="${key}">Làm lại</button>`}` : ""}
+  </div>`;
+}
+function rerenderEx(lid, i){
+  const b = document.querySelector(`.ex[data-exl="${lid}"][data-exi="${i}"]`); if (!b) return;
+  b.outerHTML = exHTML(L(lid), +i);
+  const nb = document.querySelector(`.ex[data-exl="${lid}"][data-exi="${i}"]`); if (nb) glossify(nb);
+}
+function extrasHTML(l){
+  const e = EX[l.id] || {}, xs = exList(l.id);
+  return `${e.an ? `<div class="an"><b class="h">🧠 Cách nhớ</b>${e.an}</div>` : ""}
+    ${e.real ? `<div class="real"><b class="h">💼 Trong dự án của bạn <span style="font-weight:400;color:var(--muted);font-size:12px">(ví dụ mô phỏng)</span></b>${e.real}</div>` : ""}
+    ${xs.length ? `<div class="block"><h2 style="margin-top:0">Thử code</h2>${xs.map((_,i) => exHTML(l,i)).join("")}</div>` : ""}`;
+}
+// ───── Router ─────
+function render(){
+  clearInterval(tick); tip.style.display = "none";
+  const h = location.hash || "#/", [, r, id] = h.split("/");
+  const sq = $("#q").value.trim();
+  let html, rr = r || "home";
+  if (sq && rr == "home") html = viewSearch(sq);
+  else if (r == "topic") html = viewTopic(id);
+  else if (r == "lesson") html = viewLesson(id);
+  else if (r == "review") html = viewReview();
+  else if (r == "mock") html = viewMock();
+  else if (r == "dict") html = viewDict();
+  else if (r == "tips") html = viewTips();
+  else if (r == "assets") html = viewAssets();
+  else html = viewHome();
+  $("#app").innerHTML = html;
+  document.querySelectorAll("#nav a").forEach(a => a.classList.toggle("on", a.dataset.r == (["topic","lesson"].includes(rr) ? "home" : rr)));
+  if (r != "dict") glossify($("#app"));
+  updateBadge();
+  if (document.querySelector(".shot")) fillShots();
+}
+window.addEventListener("hashchange", () => { render(); window.scrollTo(0,0); });
+$("#q").addEventListener("input", () => { if (location.hash && location.hash != "#/") location.hash = "#/"; else render(); });
+$("#autoSpeak").checked = !!S.autoSpeak;
+$("#autoSpeak").onchange = e => { S.autoSpeak = e.target.checked; save(); };
+
+$("#app").addEventListener("click", e => {
+  const el = e.target;
+  const ai = el.closest("[data-addimg]"); if (ai){ openEditor(ai.dataset.addimg); return; }
+  const di = el.closest("[data-delimg]"); if (di){ if (confirm("Xoá ảnh này?")) imgDel(di.dataset.delimg).then(fillShots); return; }
+  const zm = el.closest("[data-zoom]"); if (zm){ $("#modal").innerHTML = `<div class="modal lightbox"><img src="${zm.src}"></div>`; return; }
+  const cp = el.closest("[data-copy]"); if (cp){ const sh = ALLSHOTS.find(s => s.id == cp.dataset.copy); copyText(sh.prompt); cp.textContent = "✓ Đã sao chép"; return; }
+  if (el.closest("[data-export]")){ exportAll(); return; }
+  const bm = el.closest("[data-bm]"); if (bm){ e.stopPropagation(); S.bm[bm.dataset.bm] = !S.bm[bm.dataset.bm]; save(); render(); return; }
+  const go = el.closest("[data-go]"); if (go){ location.hash = go.dataset.go; return; }
+  const hf = el.closest("[data-hf]"); if (hf){ homeFilter = hf.dataset.hf; render(); return; }
+  const eo = el.closest(".exopt");
+  if (eo && !eo.disabled){ const b = eo.closest(".ex"), lid = b.dataset.exl, i = +b.dataset.exi, x = exList(lid)[i], k = +eo.dataset.k;
+    S.quiz["ex:"+lid+":"+i] = {pick:k, ok: k == x.a}; save(); rerenderEx(lid, i); return; }
+  if (el.closest("[data-run]")){ const b = el.closest(".ex"), lid = b.dataset.exl, i = +b.dataset.exi, x = exList(lid)[i], v = b.querySelector("[data-blank]").value;
+    if (v === "") { alert("Chọn từ cần điền vào chỗ trống trước."); return; }
+    S.quiz["ex:"+lid+":"+i] = {pick:+v, ok: +v == x.a}; save(); rerenderEx(lid, i); return; }
+  const er = el.closest("[data-exretry]"); if (er){ const k = er.dataset.exretry, [, lid, i] = k.split(":"); delete S.quiz[k]; save(); rerenderEx(lid, i); return; }
+  const opt = el.closest(".opt");
+  if (opt && !opt.disabled){
+    const box = opt.closest(".quiz"), l = L(box.dataset.l), i = +box.dataset.i, k = +opt.dataset.k;
+    S.quiz[l.id+":"+i] = {pick:k, ok: k == l.quiz[i].a}; save();
+    box.outerHTML = quizHTML(l, i);
+    const nb = document.querySelector(`.quiz[data-l="${l.id}"][data-i="${i}"]`); if (nb) glossify(nb);
+    return;
+  }
+  const rt = el.closest("[data-retry]"); if (rt){ const [lid,i] = rt.dataset.retry.split(":"); delete S.quiz[lid+":"+i]; save(); const b = rt.closest(".quiz"); b.outerHTML = quizHTML(L(lid), +i); const nb = document.querySelector(`.quiz[data-l="${lid}"][data-i="${i}"]`); if (nb) glossify(nb); return; }
+  if (el.closest("[data-top]")){ const lb = $("#lbody"); if (lb) lb.scrollIntoView({behavior:"smooth"}); else { const a = el.closest("div").querySelector(".crumb a"); if (a) location.hash = a.getAttribute("href"); } return; }
+  if (el.closest("[data-showans]")){ el.closest(".open").classList.add("show"); return; }
+  const rate = el.closest("[data-rate]");
+  if (rate){ const box = rate.closest(".open"); S.open[box.dataset.o] = +rate.dataset.rate; save();
+    box.querySelectorAll("[data-rate]").forEach(b => b.classList.toggle("sel", b == rate)); return; }
+  const fl = el.closest("[data-flag]"); if (fl){ const id = fl.dataset.flag; if (S.flag[id]) delete S.flag[id]; else S.flag[id] = true; save(); render(); return; }
+  if (el.id == "mstart"){
+    const lv = +$("#mlv").value, n = +$("#mn").value;
+    let pool = QS.map((q,i) => i).filter(i => !lv || QS[i].lv == lv);
+    pool.sort(() => Math.random() - .5); pool.sort((a,b) => (S.open[a] === 2) - (S.open[b] === 2));
+    mock = {list: pool.slice(0, n), i:0, time: +$("#mt").value, res:[]}; mockStep(); return;
+  }
+  if (el.closest("[data-showmock]")){ clearInterval(tick); $("#mans").style.display = "block"; el.closest("[data-showmock]").remove(); return; }
+  const mr = el.closest("[data-mrate]"); if (mr){ const v = +mr.dataset.mrate; S.open[mock.list[mock.i]] = v; save(); mock.res.push(v); mock.i++; mockStep(); return; }
+  if (el.closest("[data-mock-again]")){ render(); return; }
+});
+$("#app").addEventListener("change", e => { if (e.target.id == "importFile" && e.target.files[0]) importAll(e.target.files[0]); });
+$("#app").addEventListener("input", e => {
+  if (e.target.id == "dq"){ const t = e.target.value.toLowerCase(); document.querySelectorAll("#dtable tr[data-dict]").forEach(r => r.style.display = r.dataset.dict.includes(t) ? "" : "none"); }
+});
+applyTheme();
+render();
+</script>
+</body>
+</html>
