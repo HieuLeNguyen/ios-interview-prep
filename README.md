@@ -2,6 +2,9 @@
 
 Web ôn tập phỏng vấn iOS chạy offline: 15 chủ đề, 45 bài học từ cơ bản đến nâng cao.
 
+## Xem online
+https://hieulenguyen.github.io/ios-interview-prep/
+
 ## Cách dùng
 Mở `On_phong_van_iOS.html` (bản gộp một file) bằng Safari hoặc Chrome. Không cần mạng.
 
